@@ -33,11 +33,11 @@ plt.rcParams.update({
     "font.family": "serif",
     "font.serif": ["Times New Roman", "DejaVu Serif"],
     "mathtext.fontset": "stix",
-    "font.size": 10,
-    "axes.labelsize": 10,
-    "legend.fontsize": 9,
-    "xtick.labelsize": 9,
-    "ytick.labelsize": 9,
+    "font.size": 11,
+    "axes.labelsize": 11,
+    "legend.fontsize": 11,
+    "xtick.labelsize": 11,
+    "ytick.labelsize": 11,
     "axes.grid": False,
     "figure.dpi": DPI,
     "savefig.dpi": DPI,
@@ -52,7 +52,7 @@ def read_csv(name: str) -> list[dict[str, str]]:
 
 
 def save(fig, stem: str) -> None:
-    fig.subplots_adjust(left=0.18, bottom=0.18, right=0.98, top=0.98)
+    fig.tight_layout(pad=0.5)
     for ext in ("png", "pdf"):
         path = os.path.join(FIGURES, f"{stem}.{ext}")
         fig.savefig(path)
@@ -80,6 +80,9 @@ def temporal_convergence() -> None:
     ax.loglog(tau, h1, "s-", color="#dc2626",
               label=r"$H^\alpha_h$ error")
     slope2_reference(ax, tau, l2)
+    ax.set_xticks([0.005, 0.01, 0.02, 0.05])
+    ax.set_xticklabels(["0.005", "0.01", "0.02", "0.05"])
+    ax.xaxis.set_minor_formatter(plt.NullFormatter())
     ax.set_xlabel(r"time step $\tau$")
     ax.set_ylabel("error")
     ax.legend(frameon=False)
@@ -94,6 +97,9 @@ def spatial_convergence() -> None:
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.loglog(h, err, "o-", color="#059669", label=r"$l^2$ error")
     slope2_reference(ax, h, err)
+    ax.set_xticks([0.05, 0.1, 0.2, 0.4])
+    ax.set_xticklabels(["0.05", "0.1", "0.2", "0.4"])
+    ax.xaxis.set_minor_formatter(plt.NullFormatter())
     ax.set_xlabel(r"mesh size $h$")
     ax.set_ylabel("error")
     ax.legend(frameon=False)
