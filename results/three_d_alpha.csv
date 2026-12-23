@@ -1,0 +1,5 @@
+alpha,l2_error,max_picard_iter,theory_applicable_d3,scheme_ran
+1.4,1.494845145664522e-07,3,False,no
+1.5,1.4824096653905255e-07,3,False,no
+1.6,1.472630124269941e-07,3,True,yes
+1.8,1.4596051043612537e-07,3,True,yes

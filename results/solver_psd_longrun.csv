@@ -1,0 +1,9 @@
+quantity,value
+amplitude,0.6
+tau,0.05
+T,10.0
+modified_energy_start,66.00491090179663
+modified_energy_final,3.906986352666584
+modified_energy_violations,0
+max_newton_iter,7
+mass_error,1.6735811177977316e-15

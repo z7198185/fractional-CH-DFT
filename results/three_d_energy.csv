@@ -1,0 +1,12 @@
+quantity,value
+alpha,1.6
+N,16
+tau,0.05
+T,2.0
+Eh_start,60.36911626538429
+Eh_final,32.836168816506785
+modified_energy_start,60.381692190868776
+modified_energy_final,32.836168986429044
+modified_energy_violations,0
+max_picard_iter,60
+mass_error,2.455266778890767e-16

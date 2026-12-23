@@ -1,0 +1,9 @@
+tau,undamped_ok,undamped_iter,damped_ok,damped_iter
+0.05,True,5,True,5
+0.06,True,5,True,5
+0.08,True,5,True,5
+0.1,True,5,True,5
+0.15,True,5,True,5
+0.2,True,5,True,5
+0.25,True,5,True,5
+0.5,True,5,True,5
