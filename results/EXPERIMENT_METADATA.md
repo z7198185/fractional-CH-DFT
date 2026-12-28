@@ -128,4 +128,14 @@
   `supplement_experiments.py`, `solver_psd_experiments.py`,
   `linf_bootstrap_experiments.py` and `extended_experiments.py`.
 - Deterministic scripts: `three_d_experiments.py`,
-  `literature_comparison_experiments.py`, `ell2_route_experiments.py`.
+  `literature_comparison_experiments.py`, `ell2_route_experiments.py`,
+  `main_norm_experiments.py`.
+
+## Main-norm convergence check (Test 1b)
+
+- Script: `main_norm_experiments.py`
+- Output: `results/main_norm_convergence.csv`
+- Setup: 2D, N = 64, T = 0.1, eps = 0.1, exact-trace startup, discrete-symbol forcing
+- Deterministic: no random seed is used
+- alpha in {1.25, 1.5, 1.75}; tau in {1/50, 1/100, 1/200, 1/400}
+- Norms recorded: l2, H^{alpha+1} and H^{2 alpha+2} seminorms of e^M = phi^M - phi_e(T)
