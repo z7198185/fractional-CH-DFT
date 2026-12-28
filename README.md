@@ -22,7 +22,8 @@ this directory.
 | `solver_psd_experiments.py` | Picard vs preconditioned steepest descent vs Newton--CG |
 | `linf_bootstrap_experiments.py` | Maximum discrete $L^\infty$ norm over time (Test 14) |
 | `literature_comparison_experiments.py` | Dispersion comparison with the weaker fractional family and the classical endpoint |
-| `ell2_route_experiments.py` | Diagnostic for the non-telescoping cross term in the attempted $l^2$ estimate |
+| `ell2_route_experiments.py` | Diagnostic for the non-telescoping cross term in the attempted $\ell^2$ estimate |
+| `main_norm_experiments.py` | Main-seminorm convergence check of Test 1b; writes `results/main_norm_convergence.csv` (deterministic) |
 | `plot_results.py` | Publication figures from the CSV files |
 | `results/` | CSV data and `EXPERIMENT_METADATA.md` |
 | `figures/` | PNG and PDF figures (600 dpi) |
@@ -47,10 +48,13 @@ python3 solver_psd_experiments.py
 python3 linf_bootstrap_experiments.py
 python3 literature_comparison_experiments.py
 python3 ell2_route_experiments.py
+python3 main_norm_experiments.py
 ```
 
 Random initial data use `numpy.random.default_rng(20261204)` (additional
-morphology seeds 20261205 and 20261206). Deterministic scripts need no seed.
+morphology seeds 20261205 and 20261206). Deterministic scripts —
+`three_d_experiments.py`, `literature_comparison_experiments.py`,
+`ell2_route_experiments.py` and `main_norm_experiments.py` — need no seed.
 The nonlinear tolerance is `1e-11` with at most 60 iterations; the production
 runs use Picard iteration with damping factors `1, 1/2, 1/4` tried after an
 undamped failure. `results/EXPERIMENT_METADATA.md` records the settings for each
