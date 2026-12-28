@@ -74,7 +74,12 @@ def write_metadata():
         "no table entries are hard-coded.",
         "",
     ]
-    with open(path, "w", encoding="utf-8") as fh:
+    # Append rather than overwrite so manually documented experiments and
+    # reproducibility notes in EXPERIMENT_METADATA.md are preserved on reruns.
+    exists = os.path.exists(path) and os.path.getsize(path) > 0
+    with open(path, "a" if exists else "w", encoding="utf-8") as fh:
+        if exists:
+            fh.write("\n---\n\n")
         fh.write("\n".join(lines))
     print(f"  wrote {path}")
 
