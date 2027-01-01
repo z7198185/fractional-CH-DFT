@@ -129,7 +129,8 @@
   `linf_bootstrap_experiments.py` and `extended_experiments.py`.
 - Deterministic scripts: `three_d_experiments.py`,
   `literature_comparison_experiments.py`, `ell2_route_experiments.py`,
-  `main_norm_experiments.py`.
+  `main_norm_experiments.py`, `spectral_symbol_comparison.py`,
+  `three_d_unforced_norm_experiments.py`.
 
 ## Main-norm convergence check (Test 1b)
 
@@ -139,3 +140,19 @@
 - Deterministic: no random seed is used
 - alpha in {1.25, 1.5, 1.75}; tau in {1/50, 1/100, 1/200, 1/400}
 - Norms recorded: l2, H^{alpha+1} and H^{2 alpha+2} seminorms of e^M = phi^M - phi_e(T)
+
+## Unforced 3D main-seminorm self-convergence (Test 12b)
+
+- Script: `three_d_unforced_norm_experiments.py`
+- Output: `results/three_d_unforced_norm.csv` (24 rows)
+- Setup: 3D, N = 16 and 32, T = 0.1, eps = 0.1, unforced equation, smooth
+  zero-mean datum phi^0 = 0.3 sin(x) cos(y) cos(z)
+- alpha in {1.6, 1.75, 1.9}; tau in {0.02, 0.01, 0.005, 0.0025}
+- Reference trajectory: tau_ref = 0.00015625 = tau_min/16 (640 steps), same
+  grid; coarse startup phi^1 taken from the reference at t = tau
+- Deterministic: no random seed is used
+- Norms recorded: max_m ||A^{(alpha+1)/2} e^m||_{l2}^2 and
+  eps^2 tau sum_n ||A^{alpha+1} e^{n+1}||_{l2}^2, plus their rate ratios,
+  unsquared norms, max l2 error, max Picard iterations, mass error and
+  modified-energy violations
+- Wall-clock timing uses `time.perf_counter()`
